@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:paddingHorizontal="16dp"
+    tools:context=".ui.SignInFragment">
+
+    <TextView
+        android:id="@+id/entry_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="100dp"
+        android:fontFamily="@font/roboto"
+        android:letterSpacing="0"
+        android:text="@string/entry"
+        android:textSize="28sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/email_label"
+        style="@style/SignIn_label_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="28dp"
+        android:text="@string/email"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/entry_label" />
+
+    <EditText
+        android:id="@+id/email_et"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/signin_et_height"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/signin_rounded_background"
+        android:hint="@string/email_hint"
+        android:inputType="textEmailAddress"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="10dp"
+        android:textAppearance="@style/SignIn_et_text"
+        android:textColorHint="@color/light_gray"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/email_label" />
+
+    <TextView
+        android:id="@+id/password_label"
+        style="@style/SignIn_label_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="@string/password"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/email_et" />
+
+    <EditText
+        android:id="@+id/password_et"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/signin_et_height"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/signin_rounded_background"
+        android:hint="@string/password_hint"
+        android:inputType="textPassword"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="10dp"
+        android:textAppearance="@style/SignIn_et_text"
+        android:textColorHint="@color/light_gray"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/password_label" />
+
+    <Button
+        android:id="@+id/sign_in_btn"
+        android:layout_width="0dp"
+        android:layout_height="40dp"
+        android:layout_marginTop="24dp"
+        android:background="@drawable/signin_rounded_background"
+        android:enabled="false"
+        android:includeFontPadding="false"
+        android:text="@string/entry"
+        android:textAppearance="@style/SignIn_label_text"
+        app:backgroundTint="@color/sign_in_btn_color"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/password_et" />
+
+    <TextView
+        android:id="@+id/no_account_label"
+        style="@style/Signin_registration_info"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="@string/no_account_ask"
+        app:layout_constraintEnd_toStartOf="@id/sign_up_btn"
+        app:layout_constraintHorizontal_chainStyle="packed"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/sign_in_btn" />
+
+    <TextView
+        android:id="@+id/sign_up_btn"
+        style="@style/Signin_registration_info"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="4dp"
+        android:text="@string/sign_up"
+        android:textColor="@color/green"
+        app:layout_constraintBaseline_toBaselineOf="@id/no_account_label"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/no_account_label" />
+
+    <TextView
+        android:id="@+id/forgot_password_btn"
+        style="@style/Signin_registration_info"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/forgot_password"
+        android:textColor="@color/green"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/no_account_label" />
+
+    <View
+        android:id="@+id/stroke"
+        android:layout_width="0dp"
+        android:layout_height="1dp"
+        android:layout_marginTop="32dp"
+        android:background="@color/dark_gray"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/forgot_password_btn" />
+
+    <ImageButton
+        android:id="@+id/vk_btn"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/signin_with_btn_height"
+        android:layout_marginHorizontal="8dp"
+        android:layout_marginTop="32dp"
+        android:background="@drawable/signin_rounded_background"
+        android:src="@drawable/ic_vk"
+        app:backgroundTint="@color/vk"
+        app:iconGravity="top"
+        app:layout_constraintEnd_toStartOf="@id/odk_btn"
+        app:layout_constraintHorizontal_weight="1"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/stroke" />
+
+    <ImageButton
+        android:id="@+id/odk_btn"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/signin_with_btn_height"
+        android:layout_marginHorizontal="8dp"
+        android:background="@drawable/odk_background"
+        android:src="@drawable/ic_odk"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_weight="1"
+        app:layout_constraintStart_toEndOf="@id/vk_btn"
+        app:layout_constraintTop_toTopOf="@id/vk_btn" />
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

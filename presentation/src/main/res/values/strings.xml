@@ -3,4 +3,15 @@
     <string name="title_home">Главная</string>
     <string name="title_favorite">Избранное</string>
     <string name="title_account">Аккаунт</string>
+    <string name="entry">Вход</string>
+    <string name="password_hint">Введите пароль</string>
+    <string name="password">Пароль</string>
+    <string name="email_hint">example@gmail.com</string>
+    <string name="email">Email</string>
+    <string name="forgot_password">Забыл пароль</string>
+    <string name="sign_up">Регистрация</string>
+    <string name="no_account_ask">Нет аккаунта?</string>
+
+    <string name="vk_url">https://vk.com</string>
+    <string name="odk_url">https://ok.ru</string>
 </resources>
