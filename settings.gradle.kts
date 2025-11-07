@@ -22,3 +22,5 @@ dependencyResolutionManagement {
 rootProject.name = "Courses"
 include(":app")
 include(":presentation")
+include(":data")
+include(":domain")
