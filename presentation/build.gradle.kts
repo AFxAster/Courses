@@ -52,4 +52,7 @@ dependencies {
 
     // koin
     api(libs.koin)
+
+    // Glide
+    implementation(libs.glide)
 }

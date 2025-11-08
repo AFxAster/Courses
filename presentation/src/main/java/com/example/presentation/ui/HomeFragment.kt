@@ -4,9 +4,17 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import com.example.presentation.adapter.CourseAdapter
 import com.example.presentation.databinding.FragmentHomeBinding
+import com.example.presentation.state.CourseState
 import com.example.presentation.viewmodel.HomeViewModel
+import kotlinx.coroutines.launch
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class HomeFragment : Fragment() {
@@ -15,6 +23,8 @@ class HomeFragment : Fragment() {
     private val binding get() = _binding!!
 
     private val viewModel: HomeViewModel by viewModel()
+
+    private val adapter = CourseAdapter()
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -27,6 +37,42 @@ class HomeFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        viewModel
+
+        binding.coursesRv.adapter = adapter
+        adapter.onFavoriteClick = viewModel::changeFavorite
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.courseState.collect(::showState)
+            }
+        }
+    }
+
+    private fun showState(state: CourseState) {
+        when (state) {
+            is CourseState.Loading -> showLoading()
+            is CourseState.Error -> showError()
+            is CourseState.Content -> showContent(state)
+        }
+    }
+
+    private fun showContent(state: CourseState.Content) {
+        adapter.courses = state.courses
+        with(binding) {
+            coursesRv.isVisible = true
+            loading.isVisible = false
+        }
+    }
+
+    private fun showLoading() {
+        with(binding) {
+            loading.isVisible = true
+            coursesRv.isVisible = false
+        }
+    }
+
+    private fun showError() {
+        Toast.makeText(requireContext(), "Че", Toast.LENGTH_SHORT)
+            .show()
     }
 }

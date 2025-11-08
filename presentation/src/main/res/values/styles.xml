@@ -1,21 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="SignIn_label_text">
+    <style name="SignInLabelText">
         <item name="android:textSize">16sp</item>
         <item name="fontFamily">@font/roboto_medium</item>
         <item name="fontWeight">500</item>
     </style>
 
-    <style name="SignIn_et_text">
+    <style name="EtText">
         <item name="android:textSize">14sp</item>
         <item name="fontFamily">@font/roboto</item>
         <item name="fontWeight">400</item>
     </style>
 
-    <style name="Signin_registration_info">
+    <style name="SignInRegistrationInfo">
         <item name="android:textSize">12sp</item>
         <item name="fontFamily">@font/roboto_bold</item>
         <item name="fontWeight">600</item>
+    </style>
+
+    <style name="CourseImageRoundedCorners">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">12dp</item>
+    </style>
+
+    <style name="CourseItemSubInfoText">
+        <item name="android:textSize">12sp</item>
+        <item name="fontFamily">@font/roboto</item>
+        <item name="fontWeight">400</item>
     </style>
 </resources>

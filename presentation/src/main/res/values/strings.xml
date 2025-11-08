@@ -14,4 +14,7 @@
 
     <string name="vk_url">https://vk.com</string>
     <string name="odk_url">https://ok.ru</string>
+    <string name="show_more">Подробнее</string>
+    <string name="search_courses_hint">Search courses...</string>
+    <string name="sort_by_date">По дате добавления</string>
 </resources>
