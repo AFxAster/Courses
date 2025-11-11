@@ -3,6 +3,7 @@ plugins {
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.ksp)
 }
+
 android {
     namespace = "com.example.data"
     compileSdk = 35
@@ -34,6 +35,7 @@ android {
         viewBinding = true
     }
 }
+
 dependencies {
     implementation(project(":domain"))
 

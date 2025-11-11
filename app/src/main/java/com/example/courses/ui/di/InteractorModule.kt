@@ -1,11 +1,11 @@
 package com.example.courses.ui.di
 
-import com.example.domain.api.GetCoursesUseCase
-import com.example.domain.interactor.GetCoursesUseCaseImpl
+import com.example.domain.api.CoursesInteractor
+import com.example.domain.interactor.CoursesInteractorImpl
 import org.koin.dsl.module
 
 val interactorModule = module {
-    factory<GetCoursesUseCase> {
-        GetCoursesUseCaseImpl(coursesRepository = get())
+    factory<CoursesInteractor> {
+        CoursesInteractorImpl(remoteRepository = get(), localRepository = get())
     }
 }

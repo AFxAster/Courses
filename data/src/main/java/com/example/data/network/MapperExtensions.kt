@@ -1,4 +1,4 @@
-package com.example.data
+package com.example.data.network
 
 import com.example.data.network.dto.CourseDto
 import com.example.domain.entity.Course
@@ -15,3 +15,5 @@ fun CourseDto.toCourse(): Course {
         title = title
     )
 }
+
+fun List<CourseDto>.toCourses(): List<Course> = map { it.toCourse() }

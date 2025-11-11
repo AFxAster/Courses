@@ -10,6 +10,7 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import com.example.presentation.R
 import com.example.presentation.adapter.CourseAdapter
 import com.example.presentation.databinding.FragmentHomeBinding
 import com.example.presentation.state.CourseState
@@ -51,6 +52,7 @@ class HomeFragment : Fragment() {
     private fun showState(state: CourseState) {
         when (state) {
             is CourseState.Loading -> showLoading()
+            is CourseState.Empty -> showEmpty()
             is CourseState.Error -> showError()
             is CourseState.Content -> showContent(state)
         }
@@ -71,8 +73,21 @@ class HomeFragment : Fragment() {
         }
     }
 
+    private fun showEmpty() {
+        with(binding) {
+            loading.isVisible = false
+            coursesRv.isVisible = false
+        }
+    }
+
     private fun showError() {
-        Toast.makeText(requireContext(), "Че", Toast.LENGTH_SHORT)
+        binding.loading.isVisible = false
+        Toast.makeText(requireContext(), getString(R.string.network_error), Toast.LENGTH_SHORT)
             .show()
+    }
+
+    override fun onDestroyView() {
+        _binding = null
+        super.onDestroyView()
     }
 }

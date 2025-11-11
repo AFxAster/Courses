@@ -7,14 +7,10 @@ import org.koin.dsl.module
 
 val viewModelModule = module {
     viewModel<HomeViewModel> {
-        HomeViewModel(
-            getCoursesUseCase = get()
-        )
+        HomeViewModel(coursesInteractor = get())
     }
 
     viewModel<FavoriteViewModel> {
-        FavoriteViewModel(
-
-        )
+        FavoriteViewModel(coursesInteractor = get())
     }
 }

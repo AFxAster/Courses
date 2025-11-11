@@ -11,11 +11,9 @@
         android:id="@+id/entry_label"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        style="@style/ScreenHeader"
         android:layout_marginTop="100dp"
-        android:fontFamily="@font/roboto"
-        android:letterSpacing="0"
         android:text="@string/entry"
-        android:textSize="28sp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 

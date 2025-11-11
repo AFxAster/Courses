@@ -2,15 +2,16 @@ package com.example.presentation.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.domain.api.GetCoursesUseCase
+import com.example.domain.api.CoursesInteractor
 import com.example.domain.resource.CourseResource
 import com.example.presentation.state.CourseState
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 
 class HomeViewModel(
-    private val getCoursesUseCase: GetCoursesUseCase
+    private val coursesInteractor: CoursesInteractor
 ) : ViewModel() {
 
     private val _coursesState: MutableStateFlow<CourseState> = MutableStateFlow(CourseState.Loading)
@@ -18,7 +19,7 @@ class HomeViewModel(
 
     init {
         viewModelScope.launch {
-            getCoursesUseCase.getCourses().collect {
+            coursesInteractor.getCourses().collect {
                 when (it) {
                     is CourseResource.Success -> {
                         _coursesState.value = CourseState.Content(it.courses)
@@ -32,16 +33,8 @@ class HomeViewModel(
 
 
     fun changeFavorite(id: Int) {
-        val currentState = _coursesState.value
-        if (currentState !is CourseState.Content) return
-        val updatedCourses = currentState.courses.map {
-            if (it.id == id) {
-                it.copy(
-                    hasLike = !it.hasLike
-                )
-            } else
-                it
+        viewModelScope.launch(Dispatchers.IO) {
+            coursesInteractor.changeFavorite(id)
         }
-        _coursesState.value = CourseState.Content(updatedCourses)
     }
 }

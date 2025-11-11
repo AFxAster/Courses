@@ -1,9 +1,9 @@
-package com.example.domain.api
+package com.example.domain.repository
 
 import com.example.domain.resource.CourseResource
 import kotlinx.coroutines.flow.Flow
 
-interface GetCoursesUseCase {
+interface CoursesRemoteRepository {
 
     fun getCourses(): Flow<CourseResource>
 }
