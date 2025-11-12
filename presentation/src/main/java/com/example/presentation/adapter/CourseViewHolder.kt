@@ -8,6 +8,9 @@ import com.bumptech.glide.Glide
 import com.example.domain.entity.Course
 import com.example.presentation.R
 import com.example.presentation.databinding.CourseItemBinding
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 class CourseViewHolder(
     private val binding: CourseItemBinding
@@ -15,9 +18,9 @@ class CourseViewHolder(
     fun bind(course: Course, onFavoriteClick: ((id: Int) -> Unit)?) {
         with(binding) {
             name.text = course.title
-            price.text = "${course.price} ₽"
+            price.text = itemView.resources.getString(R.string.price_pattern, course.price)
             description.text = course.text
-            publishDate.text = course.publishDate
+            publishDate.text = course.publishDate.toFormattedString()
             rating.text = course.rate
 
             if (course.hasLike) {
@@ -66,4 +69,9 @@ class CourseViewHolder(
                 .into(image)
         }
     }
+}
+
+private fun Date.toFormattedString(): String {
+    val outputFormat = SimpleDateFormat("dd MMMM yyyy", Locale("ru"))
+    return outputFormat.format(this)
 }

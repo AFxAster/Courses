@@ -19,4 +19,6 @@
     <string name="sort_by_date">По дате добавления</string>
     <string name="favorites_empty">Ничего не сохранено</string>
     <string name="network_error">Ошибка сети</string>
+
+    <string name="price_pattern">%s ₽</string>
 </resources>
