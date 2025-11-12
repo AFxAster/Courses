@@ -41,6 +41,10 @@ class HomeFragment : Fragment() {
 
         binding.coursesRv.adapter = adapter
         adapter.onFavoriteClick = viewModel::changeFavorite
+        binding.sortLabel.setOnClickListener {
+            adapter.sortByDate()
+            binding.coursesRv.scrollToPosition(0)
+        }
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {

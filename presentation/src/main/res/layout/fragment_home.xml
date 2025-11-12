@@ -44,22 +44,13 @@
         android:textColor="@color/green"
         android:textFontWeight="500"
         android:textSize="14sp"
-        app:layout_constraintEnd_toStartOf="@id/sort_btn"
+        app:drawableEndCompat="@drawable/ic_sort"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="1"
         app:layout_constraintHorizontal_chainStyle="packed"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/search_et" />
 
-    <ImageView
-        android:id="@+id/sort_btn"
-        android:layout_width="16dp"
-        android:layout_height="16dp"
-        android:src="@drawable/ic_sort"
-        app:layout_constraintBottom_toBottomOf="@id/sort_label"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@id/sort_label"
-        app:layout_constraintTop_toTopOf="@id/sort_label"
-        app:tint="@color/green" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/courses_rv"
