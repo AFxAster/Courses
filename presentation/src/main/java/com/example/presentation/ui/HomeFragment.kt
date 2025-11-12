@@ -4,14 +4,13 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import com.example.presentation.R
 import com.example.presentation.adapter.CourseAdapter
+import com.example.presentation.adapter.CourseSpacingItemDecoration
 import com.example.presentation.databinding.FragmentHomeBinding
 import com.example.presentation.state.CourseState
 import com.example.presentation.viewmodel.HomeViewModel
@@ -27,6 +26,8 @@ class HomeFragment : Fragment() {
 
     private val adapter = CourseAdapter()
 
+    private val itemDecoration = CourseSpacingItemDecoration(16)
+
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -40,6 +41,7 @@ class HomeFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         binding.coursesRv.adapter = adapter
+        binding.coursesRv.addItemDecoration(itemDecoration)
         adapter.onFavoriteClick = viewModel::changeFavorite
         binding.sortLabel.setOnClickListener {
             adapter.sortByDate()
@@ -67,6 +69,7 @@ class HomeFragment : Fragment() {
         with(binding) {
             coursesRv.isVisible = true
             loading.isVisible = false
+            errorStub.isVisible = false
         }
     }
 
@@ -74,6 +77,7 @@ class HomeFragment : Fragment() {
         with(binding) {
             loading.isVisible = true
             coursesRv.isVisible = false
+            errorStub.isVisible = false
         }
     }
 
@@ -81,16 +85,20 @@ class HomeFragment : Fragment() {
         with(binding) {
             loading.isVisible = false
             coursesRv.isVisible = false
+            errorStub.isVisible = false
         }
     }
 
     private fun showError() {
-        binding.loading.isVisible = false
-        Toast.makeText(requireContext(), getString(R.string.network_error), Toast.LENGTH_SHORT)
-            .show()
+        with(binding) {
+            errorStub.isVisible = true
+            loading.isVisible = false
+            coursesRv.isVisible = false
+        }
     }
 
     override fun onDestroyView() {
+        binding.coursesRv.removeItemDecoration(itemDecoration)
         _binding = null
         super.onDestroyView()
     }

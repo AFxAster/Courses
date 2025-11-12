@@ -22,8 +22,8 @@
         android:id="@+id/favorites_rv"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_marginTop="8dp"
-        android:layout_marginBottom="64dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="68dp"
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -33,6 +33,7 @@
 
     <ProgressBar
         android:id="@+id/loading"
+        android:indeterminateTint="@color/green"
         android:layout_width="@dimen/loading_icon_size"
         android:layout_height="@dimen/loading_icon_size"
         android:visibility="gone"
@@ -46,6 +47,19 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/favorites_empty"
+        android:visibility="gone"
+        style="@style/StubText"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/favorite_title" />
+
+    <TextView
+        android:id="@+id/error_stub"
+        style="@style/StubText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/network_error"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"

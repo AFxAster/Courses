@@ -53,7 +53,7 @@ class CourseAdapter : RecyclerView.Adapter<CourseViewHolder>() {
 
     fun sortByDate() {
         if (sortedByAscending == null) {
-            sortedByAscending = true
+            sortedByAscending = false
         }
         sortedByAscending?.let { sortedByAscendingNonNull ->
             courses = if (sortedByAscendingNonNull) {

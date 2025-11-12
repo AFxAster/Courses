@@ -4,14 +4,13 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import com.example.presentation.R
 import com.example.presentation.adapter.CourseAdapter
+import com.example.presentation.adapter.CourseSpacingItemDecoration
 import com.example.presentation.databinding.FragmentFavoriteBinding
 import com.example.presentation.state.CourseState
 import com.example.presentation.viewmodel.FavoriteViewModel
@@ -21,11 +20,13 @@ import org.koin.androidx.viewmodel.ext.android.viewModel
 class FavoriteFragment : Fragment() {
 
     private var _binding: FragmentFavoriteBinding? = null
-    private val binding: FragmentFavoriteBinding get() = _binding!!
+    private val binding get() = _binding!!
 
     private val viewModel: FavoriteViewModel by viewModel()
 
     private val adapter = CourseAdapter()
+
+    private val itemDecoration = CourseSpacingItemDecoration(16)
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -40,6 +41,7 @@ class FavoriteFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         binding.favoritesRv.adapter = adapter
+        binding.favoritesRv.addItemDecoration(itemDecoration)
         adapter.onFavoriteClick = viewModel::changeFavorite
 
         viewLifecycleOwner.lifecycleScope.launch {
@@ -64,6 +66,7 @@ class FavoriteFragment : Fragment() {
             favoritesRv.isVisible = true
             emptyStub.isVisible = false
             loading.isVisible = false
+            errorStub.isVisible = false
         }
     }
 
@@ -72,6 +75,7 @@ class FavoriteFragment : Fragment() {
             emptyStub.isVisible = true
             favoritesRv.isVisible = false
             loading.isVisible = false
+            errorStub.isVisible = false
         }
     }
 
@@ -80,16 +84,21 @@ class FavoriteFragment : Fragment() {
             loading.isVisible = true
             emptyStub.isVisible = false
             favoritesRv.isVisible = false
+            errorStub.isVisible = false
         }
     }
 
     private fun showError() {
-        binding.loading.isVisible = false
-        Toast.makeText(requireContext(), getString(R.string.network_error), Toast.LENGTH_SHORT)
-            .show()
+        with(binding) {
+            errorStub.isVisible = true
+            loading.isVisible = false
+            favoritesRv.isVisible = false
+            emptyStub.isVisible = false
+        }
     }
 
     override fun onDestroyView() {
+        binding.favoritesRv.removeItemDecoration(itemDecoration)
         _binding = null
         super.onDestroyView()
     }
