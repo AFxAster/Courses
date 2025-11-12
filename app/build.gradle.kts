@@ -47,4 +47,15 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
+
+    // retrofit
+    implementation(libs.retrofit2)
+    implementation(libs.gson)
+
+
+    // Room
+    implementation(libs.androidx.room.ktx)
+
+    // koin
+    implementation(libs.koin)
 }

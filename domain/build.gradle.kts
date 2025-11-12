@@ -13,5 +13,5 @@ kotlin {
 }
 dependencies {
     // coroutine
-    api(libs.kotlinx.coroutines.core)
+    implementation(libs.kotlinx.coroutines.core)
 }

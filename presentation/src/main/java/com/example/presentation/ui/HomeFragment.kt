@@ -50,7 +50,7 @@ class HomeFragment : Fragment() {
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                viewModel.courseState.collect(::showState)
+                viewModel.state.collect(::showState)
             }
         }
     }

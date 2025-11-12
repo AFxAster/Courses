@@ -51,7 +51,7 @@ dependencies {
     implementation(libs.androidx.navigation.ui.ktx)
 
     // koin
-    api(libs.koin)
+    implementation(libs.koin)
 
     // Glide
     implementation(libs.glide)

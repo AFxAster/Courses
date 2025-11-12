@@ -14,23 +14,27 @@ class HomeViewModel(
     private val coursesInteractor: CoursesInteractor
 ) : ViewModel() {
 
-    private val _coursesState: MutableStateFlow<CourseState> = MutableStateFlow(CourseState.Loading)
-    val courseState: StateFlow<CourseState> get() = _coursesState
+    private val _state: MutableStateFlow<CourseState> = MutableStateFlow(CourseState.Loading)
+    val state: StateFlow<CourseState> get() = _state
 
     init {
+        load()
+    }
+
+    private fun load() {
+        _state.value = CourseState.Loading
         viewModelScope.launch {
             coursesInteractor.getCourses().collect {
                 when (it) {
                     is CourseResource.Success -> {
-                        _coursesState.value = CourseState.Content(it.courses)
+                        _state.value = CourseState.Content(it.courses)
                     }
 
-                    else -> _coursesState.value = CourseState.Error
+                    else -> _state.value = CourseState.Error
                 }
             }
         }
     }
-
 
     fun changeFavorite(id: Int) {
         viewModelScope.launch(Dispatchers.IO) {

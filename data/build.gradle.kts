@@ -40,11 +40,11 @@ dependencies {
     implementation(project(":domain"))
 
     // retrofit
-    api(libs.retrofit2)
-    api(libs.gson)
+    implementation(libs.retrofit2)
+    implementation(libs.gson)
 
 
     // Room
-    api(libs.androidx.room.ktx)
+    implementation(libs.androidx.room.ktx)
     ksp(libs.androidx.room.compiler)
 }
