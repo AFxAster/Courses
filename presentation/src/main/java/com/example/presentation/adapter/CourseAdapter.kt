@@ -28,8 +28,6 @@ class CourseAdapter : RecyclerView.Adapter<CourseViewHolder>() {
             diffResult.dispatchUpdatesTo(this)
         }
 
-    private var sortedByAscending: Boolean? = null
-
     var onFavoriteClick: ((id: Int) -> Unit)? = null
 
     override fun onCreateViewHolder(
@@ -50,20 +48,4 @@ class CourseAdapter : RecyclerView.Adapter<CourseViewHolder>() {
     }
 
     override fun getItemCount(): Int = courses.size
-
-    fun sortByDate() {
-        if (sortedByAscending == null) {
-            sortedByAscending = false
-        }
-        sortedByAscending?.let { sortedByAscendingNonNull ->
-            courses = if (sortedByAscendingNonNull) {
-                courses.sortedBy { it.publishDate }
-            } else {
-                courses.sortedByDescending {
-                    it.publishDate
-                }
-            }
-            sortedByAscending = !sortedByAscendingNonNull
-        }
-    }
 }

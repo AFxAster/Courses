@@ -40,12 +40,15 @@ class HomeFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        binding.coursesRv.adapter = adapter
-        binding.coursesRv.addItemDecoration(itemDecoration)
-        adapter.onFavoriteClick = viewModel::changeFavorite
-        binding.sortLabel.setOnClickListener {
-            adapter.sortByDate()
-            binding.coursesRv.scrollToPosition(0)
+        with(binding) {
+            coursesRv.adapter = adapter
+            coursesRv.addItemDecoration(itemDecoration)
+            adapter.onFavoriteClick = viewModel::changeFavorite
+
+            sortLabel.setOnClickListener {
+                viewModel.sortCoursesByDate()
+                coursesRv.scrollToPosition(0)
+            }
         }
 
         viewLifecycleOwner.lifecycleScope.launch {
@@ -68,6 +71,8 @@ class HomeFragment : Fragment() {
         adapter.courses = state.courses
         with(binding) {
             coursesRv.isVisible = true
+            sortLabel.isVisible = true
+
             loading.isVisible = false
             errorStub.isVisible = false
         }
@@ -76,7 +81,9 @@ class HomeFragment : Fragment() {
     private fun showLoading() {
         with(binding) {
             loading.isVisible = true
+
             coursesRv.isVisible = false
+            sortLabel.isVisible = false
             errorStub.isVisible = false
         }
     }
@@ -85,6 +92,7 @@ class HomeFragment : Fragment() {
         with(binding) {
             loading.isVisible = false
             coursesRv.isVisible = false
+            sortLabel.isVisible = false
             errorStub.isVisible = false
         }
     }
@@ -92,8 +100,10 @@ class HomeFragment : Fragment() {
     private fun showError() {
         with(binding) {
             errorStub.isVisible = true
+
             loading.isVisible = false
             coursesRv.isVisible = false
+            sortLabel.isVisible = false
         }
     }
 
