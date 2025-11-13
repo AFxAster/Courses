@@ -20,12 +20,9 @@ class MainActivity : AppCompatActivity() {
         val navHostFragment = binding.navHostFragmentActivityMain.getFragment<NavHostFragment>()
 
         val navController = navHostFragment.navController
-        navController.addOnDestinationChangedListener { _, destination, _ ->
-            binding.navView.isVisible = when (destination.id) {
-                R.id.navigation_sign_in -> false
 
-                else -> true
-            }
+        navController.addOnDestinationChangedListener { controller, destination, _ ->
+            binding.navView.isVisible = destination.id != R.id.navigation_sign_in
         }
         binding.navView.setupWithNavController(navController)
     }

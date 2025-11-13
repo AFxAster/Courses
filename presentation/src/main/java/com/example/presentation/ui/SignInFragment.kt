@@ -50,13 +50,14 @@ class SignInFragment : Fragment() {
             }
 
             signInBtn.setOnClickListener {
-                findNavController().navigate(R.id.action_navigation_sign_in_to_navigation_home)
+                val navController = findNavController()
+                navController.navigate(R.id.action_navigation_sign_in_to_navigation_home)
+                navController.graph.setStartDestination(R.id.navigation_home)
             }
 
             vkBtn.setOnClickListener { goToVk() }
             odkBtn.setOnClickListener { goToOdk() }
         }
-
     }
 
     private fun showSignInBtn() {
