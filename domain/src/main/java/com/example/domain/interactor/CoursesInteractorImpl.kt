@@ -27,11 +27,15 @@ class CoursesInteractorImpl(
         val first = coursesFlow.first()
         if (first is CourseResource.Success && first.courses.isEmpty()) {
             remoteRepository.getCourses().collect { remoteCourseResource ->
-                if (remoteCourseResource is CourseResource.Success)
+                if (remoteCourseResource is CourseResource.Success) {
                     localRepository.addCourses(remoteCourseResource.courses)
+                    emitAll(coursesFlow)
+                } else
+                    emit(remoteCourseResource)
             }
-        }
-        emitAll(coursesFlow)
+        } else
+            emitAll(coursesFlow)
+
     }.flowOn(Dispatchers.IO)
 
     override fun getSortedCourses(sortByAscending: Boolean): Flow<CourseResource> {

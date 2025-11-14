@@ -11,10 +11,10 @@
         android:id="@+id/search_et"
         android:layout_width="0dp"
         android:layout_height="56dp"
-        android:enabled="false"
         android:background="@drawable/home_rounded_background"
         android:drawableStart="@drawable/ic_search"
         android:drawablePadding="16dp"
+        android:enabled="false"
         android:hint="@string/search_courses_hint"
         android:paddingStart="16dp"
         android:textAppearance="@style/EtText"
@@ -71,12 +71,12 @@
         android:id="@+id/loading"
         android:layout_width="@dimen/loading_icon_size"
         android:layout_height="@dimen/loading_icon_size"
-        android:visibility="gone"
         android:indeterminateTint="@color/green"
+        android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/sort_label" />
+        app:layout_constraintTop_toBottomOf="@id/search_et" />
 
     <TextView
         android:id="@+id/error_stub"
@@ -88,5 +88,5 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/sort_label" />
+        app:layout_constraintTop_toBottomOf="@id/search_et" />
 </androidx.constraintlayout.widget.ConstraintLayout>

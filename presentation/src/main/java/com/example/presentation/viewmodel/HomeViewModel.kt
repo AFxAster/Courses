@@ -21,7 +21,8 @@ class HomeViewModel(
 
     private var jobWithoutSorting: Job? = null
     private var jobSorting: Job? = null
-    private var sortedByAscending: Boolean? = null
+
+    private var sortedByAscending: Boolean = false
 
     private val courseFlowCollector = FlowCollector<CourseResource> { courseResource ->
         when (courseResource) {
@@ -51,7 +52,7 @@ class HomeViewModel(
         jobWithoutSorting?.cancel()
         jobSorting?.cancel()
         jobSorting = viewModelScope.launch {
-            coursesInteractor.getSortedCourses(sortedByAscending!!).collect(courseFlowCollector)
+            coursesInteractor.getSortedCourses(sortedByAscending).collect(courseFlowCollector)
         }
     }
 
@@ -62,10 +63,7 @@ class HomeViewModel(
     }
 
     fun sortCoursesByDate() {
-        if (sortedByAscending == null) {
-            sortedByAscending = false
-        }
         loadSorted()
-        sortedByAscending = !sortedByAscending!!
+        sortedByAscending = !sortedByAscending
     }
 }
