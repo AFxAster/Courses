@@ -40,10 +40,15 @@ class FavoriteFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        binding.favoritesRv.adapter = adapter
-        binding.favoritesRv.addItemDecoration(itemDecoration)
-        adapter.onFavoriteClick = viewModel::changeFavorite
+        with(binding) {
+            root.setOnRefreshListener {
+                viewModel.refresh()
+            }
+            favoritesRv.adapter = adapter
+            favoritesRv.addItemDecoration(itemDecoration)
+            adapter.onFavoriteClick = viewModel::changeFavorite
 
+        }
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.state.collect(::showState)
@@ -52,6 +57,7 @@ class FavoriteFragment : Fragment() {
     }
 
     private fun showState(state: CourseState) {
+        binding.root.isRefreshing = false
         when (state) {
             is CourseState.Loading -> showLoading()
             is CourseState.Empty -> showEmpty()

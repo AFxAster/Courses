@@ -16,6 +16,8 @@ retrofit = "2.11.0"
 glide = "4.16.0"
 room = "2.8.3"
 ksp-version = "2.0.0-1.0.24"
+swipeRefreshLayout = "1.2.0-alpha01"
+
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -34,6 +36,8 @@ kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-c
 glide = { group = "com.github.bumptech.glide", name = "glide", version.ref = "glide" }
 androidx-room-ktx = { module = "androidx.room:room-ktx", version.ref = "room" }
 androidx-room-compiler = { module = "androidx.room:room-compiler", version.ref = "room" }
+swipeRefreshLayout = { module = "androidx.swiperefreshlayout:swiperefreshlayout", version.ref = "swipeRefreshLayout" }
+
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

@@ -41,6 +41,10 @@ class HomeFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         with(binding) {
+            root.setOnRefreshListener {
+                viewModel.refresh()
+            }
+
             coursesRv.adapter = adapter
             coursesRv.addItemDecoration(itemDecoration)
             adapter.onFavoriteClick = viewModel::changeFavorite
@@ -59,6 +63,7 @@ class HomeFragment : Fragment() {
     }
 
     private fun showState(state: CourseState) {
+        binding.root.isRefreshing = false
         when (state) {
             is CourseState.Loading -> showLoading()
             is CourseState.Empty -> showEmpty()

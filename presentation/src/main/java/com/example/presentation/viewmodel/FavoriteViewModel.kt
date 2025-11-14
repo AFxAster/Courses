@@ -44,4 +44,8 @@ class FavoriteViewModel(
             coursesInteractor.changeFavorite(id)
         }
     }
+
+    fun refresh() {
+        load()
+    }
 }

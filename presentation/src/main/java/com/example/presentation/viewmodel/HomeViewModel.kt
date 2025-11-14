@@ -22,11 +22,13 @@ class HomeViewModel(
     private var jobWithoutSorting: Job? = null
     private var jobSorting: Job? = null
 
-    private var sortedByAscending: Boolean = false
+    private var sortedByAscending = false
+    private var haveData = false
 
     private val courseFlowCollector = FlowCollector<CourseResource> { courseResource ->
         when (courseResource) {
             is CourseResource.Success -> {
+                haveData = true
                 _state.value = if (courseResource.courses.isEmpty())
                     CourseState.Empty
                 else
@@ -65,5 +67,12 @@ class HomeViewModel(
     fun sortCoursesByDate() {
         loadSorted()
         sortedByAscending = !sortedByAscending
+    }
+
+    fun refresh() {
+        if (haveData)
+            loadSorted()
+        else
+            load()
     }
 }
