@@ -7,7 +7,7 @@ interface CoursesInteractor {
 
     fun getCourses(): Flow<CourseResource>
 
-    fun getSortedCourses(sortByAscending: Boolean): Flow<CourseResource>
+    fun getSortedCourses(needToRefresh: Boolean, sortByAscending: Boolean): Flow<CourseResource>
 
     fun getFavorites(): Flow<CourseResource>
 

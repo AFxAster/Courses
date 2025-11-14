@@ -6,6 +6,7 @@ import com.example.domain.repository.CoursesRemoteRepository
 import com.example.domain.resource.CourseResource
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.FlowCollector
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
@@ -23,44 +24,64 @@ class CoursesInteractorImpl(
      * 3. Return flow from local repo with relevant data
      */
     override fun getCourses(): Flow<CourseResource> = flow {
-        remoteRepository.getCourses().collect { courseResource ->
-            var wasNetworkError = false
-            when (courseResource) {
-                is CourseResource.Success -> localRepository.addCourses(courseResource.courses)
-                is CourseResource.Error -> {
-                    wasNetworkError = true
-                    emit(courseResource)
-                }
+        var wasNetworkError = !tryUpdateDataFromRemote(this)
+
+        val localFlow = localRepository.getCourses()
+        val localFirst = localFlow.first()
+        when (localFirst) {
+            is CourseResource.Success -> {
+                // Exclude case when there was no network error but db was empty because response is empty
+                if (!(localFirst.courses.isEmpty() && wasNetworkError))
+                    emitAll(localFlow)
             }
 
-            val localFlow = localRepository.getCourses()
-            val localFirst = localFlow.first()
-            when (localFirst) {
-                is CourseResource.Success -> {
-                    // Exclude case when there was no network error but db was empty because response is empty
-                    if (!(localFirst.courses.isEmpty() && wasNetworkError))
-                        emitAll(localFlow)
-                }
-
-                is CourseResource.Error -> emit(localFirst)
-            }
+            is CourseResource.Error -> emit(localFirst)
         }
     }.flowOn(Dispatchers.IO)
 
-    override fun getSortedCourses(sortByAscending: Boolean): Flow<CourseResource> {
-        return localRepository.getCourses().map { courseResource ->
-            if (courseResource is CourseResource.Success) {
-                val courses = courseResource.courses
-                val sortedCourses = if (sortByAscending)
-                    courses.sortedBy { it.publishDate }
-                else
-                    courses.sortedByDescending { it.publishDate }
 
-                CourseResource.Success(sortedCourses)
-            } else
-                courseResource
+    override fun getSortedCourses(
+        needToRefresh: Boolean,
+        sortByAscending: Boolean
+    ): Flow<CourseResource> = flow {
+        if (needToRefresh)
+            tryUpdateDataFromRemote(this)
+
+        val sortedFlow = localRepository.getCourses().map { courseResource ->
+            when (courseResource) {
+                is CourseResource.Success -> {
+                    val courses = courseResource.courses
+                    val sortedCourses = if (sortByAscending)
+                        courses.sortedBy { it.publishDate }
+                    else
+                        courses.sortedByDescending { it.publishDate }
+
+                    CourseResource.Success(sortedCourses)
+                }
+
+                is CourseResource.Error -> courseResource
+            }
+        }
+        emitAll(sortedFlow)
+    }.flowOn(Dispatchers.IO)
+
+
+    /** @return true if successful, false otherwise */
+    private suspend fun tryUpdateDataFromRemote(collector: FlowCollector<CourseResource>): Boolean {
+        val remoteCourses = remoteRepository.getCourses().first()
+        return when (remoteCourses) {
+            is CourseResource.Success -> {
+                localRepository.addCourses(remoteCourses.courses)
+                true
+            }
+
+            is CourseResource.Error -> {
+                collector.emit(remoteCourses)
+                false
+            }
         }
     }
+
 
     override fun getFavorites(): Flow<CourseResource> {
         return localRepository.getFavorites()

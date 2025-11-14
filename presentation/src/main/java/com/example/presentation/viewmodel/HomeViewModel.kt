@@ -49,12 +49,13 @@ class HomeViewModel(
         }
     }
 
-    private fun loadSorted() {
+    private fun loadSorted(needToRefresh: Boolean) {
         _state.value = CourseState.Loading
         jobWithoutSorting?.cancel()
         jobSorting?.cancel()
         jobSorting = viewModelScope.launch {
-            coursesInteractor.getSortedCourses(sortedByAscending!!).collect(courseFlowCollector)
+            coursesInteractor.getSortedCourses(needToRefresh, sortedByAscending!!)
+                .collect(courseFlowCollector)
         }
     }
 
@@ -67,12 +68,12 @@ class HomeViewModel(
     fun sortCoursesByDate() {
         if (sortedByAscending == null) sortedByAscending = true
         sortedByAscending = !sortedByAscending!!
-        loadSorted()
+        loadSorted(false)
     }
 
     fun refresh() {
         if (sortedByAscending != null)
-            loadSorted()
+            loadSorted(true)
         else
             load()
     }
