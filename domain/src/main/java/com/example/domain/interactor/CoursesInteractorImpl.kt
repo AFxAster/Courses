@@ -18,38 +18,44 @@ class CoursesInteractorImpl(
 ) : CoursesInteractor {
 
     /**
-     * 1. Check local saved courses
-     * 2. If there are none, request to network and if successful write response to local repo
+     * 1. Do request to net
+     * 2. If successful write response to local repo
      * 3. Return flow from local repo with relevant data
      */
     override fun getCourses(): Flow<CourseResource> = flow {
-        val coursesFlow = localRepository.getCourses()
-        val first = coursesFlow.first()
-        if (first is CourseResource.Success && first.courses.isEmpty()) {
-            remoteRepository.getCourses().collect { remoteCourseResource ->
-                if (remoteCourseResource is CourseResource.Success) {
-                    localRepository.addCourses(remoteCourseResource.courses)
-                    emitAll(coursesFlow)
-                } else
-                    emit(remoteCourseResource)
+        remoteRepository.getCourses().collect { courseResource ->
+            var wasNetworkError = false
+            when (courseResource) {
+                is CourseResource.Success -> localRepository.addCourses(courseResource.courses)
+                is CourseResource.Error -> {
+                    wasNetworkError = true
+                    emit(courseResource)
+                }
             }
-        } else
-            emitAll(coursesFlow)
 
+            val localFlow = localRepository.getCourses()
+            val localFirst = localFlow.first()
+            when (localFirst) {
+                is CourseResource.Success -> {
+                    // Exclude case when there was no network error but db was empty because response is empty
+                    if (!(localFirst.courses.isEmpty() && wasNetworkError))
+                        emitAll(localFlow)
+                }
+
+                is CourseResource.Error -> emit(localFirst)
+            }
+        }
     }.flowOn(Dispatchers.IO)
 
     override fun getSortedCourses(sortByAscending: Boolean): Flow<CourseResource> {
         return localRepository.getCourses().map { courseResource ->
             if (courseResource is CourseResource.Success) {
                 val courses = courseResource.courses
-                val sortedCourses =
-                    if (sortByAscending) {
-                        courses.sortedBy { it.publishDate }
-                    } else {
-                        courses.sortedByDescending {
-                            it.publishDate
-                        }
-                    }
+                val sortedCourses = if (sortByAscending)
+                    courses.sortedBy { it.publishDate }
+                else
+                    courses.sortedByDescending { it.publishDate }
+
                 CourseResource.Success(sortedCourses)
             } else
                 courseResource
