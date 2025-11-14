@@ -11,6 +11,7 @@ import com.example.domain.resource.CourseResource
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
+import java.util.Calendar
 
 class CoursesLocalRepositoryImpl(
     private val courseDao: CourseDao
@@ -45,6 +46,6 @@ class CoursesLocalRepositoryImpl(
     }
 
     override fun changeFavorite(id: Int) {
-        courseDao.changeFavorite(id)
+        courseDao.changeFavorite(id, Calendar.getInstance().timeInMillis)
     }
 }

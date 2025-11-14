@@ -2,6 +2,7 @@ package com.example.data.db
 
 import com.example.data.db.entity.CourseEntity
 import com.example.domain.entity.Course
+import java.util.Calendar
 
 fun Course.toCourseEntity(): CourseEntity {
     return CourseEntity(
@@ -12,7 +13,8 @@ fun Course.toCourseEntity(): CourseEntity {
         startDate = startDate,
         text = text,
         title = title,
-        hasLike = hasLike
+        hasLike = hasLike,
+        updateDateTimeInMillis = Calendar.getInstance().timeInMillis
     )
 }
 

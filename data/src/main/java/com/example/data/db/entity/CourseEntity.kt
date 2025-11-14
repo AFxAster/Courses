@@ -14,5 +14,6 @@ data class CourseEntity(
     val startDate: Date,
     val text: String,
     val title: String,
-    val hasLike: Boolean
+    val hasLike: Boolean,
+    val updateDateTimeInMillis: Long
 )

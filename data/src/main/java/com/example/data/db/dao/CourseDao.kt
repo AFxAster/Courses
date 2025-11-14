@@ -19,9 +19,9 @@ interface CourseDao {
     @Query("SELECT * FROM courses_table")
     fun getFlowableCourses(): Flow<List<CourseEntity>>
 
-    @Query("SELECT * FROM courses_table WHERE hasLike = 1")
+    @Query("SELECT * FROM courses_table WHERE hasLike = 1 ORDER BY updateDateTimeInMillis DESC")
     fun getFlowableFavorites(): Flow<List<CourseEntity>>
 
-    @Query("UPDATE courses_table SET hasLike = NOT hasLike WHERE id = :id")
-    fun changeFavorite(id: Int)
+    @Query("UPDATE courses_table SET hasLike = NOT hasLike, updateDateTimeInMillis = :updateTime WHERE id = :id")
+    fun changeFavorite(id: Int, updateTime: Long)
 }
