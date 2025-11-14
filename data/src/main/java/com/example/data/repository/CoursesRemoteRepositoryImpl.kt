@@ -9,6 +9,7 @@ import com.example.domain.resource.CourseResource
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import retrofit2.HttpException
+import java.io.IOException
 import java.net.HttpURLConnection
 
 class CoursesRemoteRepositoryImpl(
@@ -30,7 +31,9 @@ class CoursesRemoteRepositoryImpl(
                 emit(CourseResource.Success(response.courses.toCourses()))
             }
         } catch (error: HttpException) {
-            emit(CourseResource.Error(error.code(), null))
+            emit(CourseResource.Error(error.code(), error.message()))
+        } catch (error: IOException) {
+            emit(CourseResource.Error(null, error.message))
         }
     }
 

@@ -43,6 +43,7 @@ class HomeViewModel(
 
     private fun load() {
         _state.value = CourseState.Loading
+        jobWithoutSorting?.cancel()
         jobWithoutSorting = viewModelScope.launch {
             coursesInteractor.getCourses().collect(courseFlowCollector)
         }

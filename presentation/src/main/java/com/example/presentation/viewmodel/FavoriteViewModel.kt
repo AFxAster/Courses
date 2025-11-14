@@ -6,6 +6,7 @@ import com.example.domain.api.CoursesInteractor
 import com.example.domain.resource.CourseResource
 import com.example.presentation.state.CourseState
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
@@ -17,13 +18,16 @@ class FavoriteViewModel(
     private val _state: MutableStateFlow<CourseState> = MutableStateFlow(CourseState.Empty)
     val state: StateFlow<CourseState> get() = _state
 
+    private var job: Job? = null
+
     init {
         load()
     }
 
     private fun load() {
         _state.value = CourseState.Loading
-        viewModelScope.launch(Dispatchers.IO) {
+        job?.cancel()
+        job = viewModelScope.launch {
             coursesInteractor.getFavorites().collect { favoriteResource ->
                 when (favoriteResource) {
                     is CourseResource.Error -> _state.value = CourseState.Error
