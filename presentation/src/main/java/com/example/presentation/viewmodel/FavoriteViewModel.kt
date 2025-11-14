@@ -48,4 +48,11 @@ class FavoriteViewModel(
     fun refresh() {
         load()
     }
+
+    fun deleteFavorite(id: Int) {
+        viewModelScope.launch(Dispatchers.IO) {
+            coursesInteractor.changeFavorite(id)
+        }
+    }
+
 }

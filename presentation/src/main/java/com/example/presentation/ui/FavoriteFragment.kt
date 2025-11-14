@@ -9,6 +9,8 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import androidx.recyclerview.widget.ItemTouchHelper
+import androidx.recyclerview.widget.RecyclerView
 import com.example.presentation.adapter.CourseAdapter
 import com.example.presentation.adapter.CourseSpacingItemDecoration
 import com.example.presentation.databinding.FragmentFavoriteBinding
@@ -28,6 +30,24 @@ class FavoriteFragment : Fragment() {
 
     private val itemDecoration = CourseSpacingItemDecoration(16)
 
+    private val swipeToDeleteCallback = object :
+        ItemTouchHelper.SimpleCallback(0, ItemTouchHelper.LEFT or ItemTouchHelper.RIGHT) {
+        override fun onMove(
+            recyclerView: RecyclerView,
+            viewHolder: RecyclerView.ViewHolder,
+            target: RecyclerView.ViewHolder
+        ): Boolean = false
+
+        override fun onSwiped(
+            viewHolder: RecyclerView.ViewHolder,
+            direction: Int
+        ) {
+            viewModel.deleteFavorite(adapter.courses[viewHolder.layoutPosition].id)
+        }
+    }
+    private val itemTouchHelper = ItemTouchHelper(swipeToDeleteCallback)
+
+
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -46,8 +66,8 @@ class FavoriteFragment : Fragment() {
             }
             favoritesRv.adapter = adapter
             favoritesRv.addItemDecoration(itemDecoration)
+            itemTouchHelper.attachToRecyclerView(favoritesRv)
             adapter.onFavoriteClick = viewModel::changeFavorite
-
         }
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
